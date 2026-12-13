@@ -1,0 +1,72 @@
+[
+  {
+    "rule": "GodClass",
+    "severity": "warning",
+    "message": "La clase 'GestorTotal' tiene 16 atributos (máx. 15); divide sus responsabilidades",
+    "file": "ejemplos/entrada/GestorTotal.java",
+    "line": 6,
+    "column": 13,
+    "endLine": 43,
+    "length": 11
+  },
+  {
+    "rule": "NamingConvention",
+    "severity": "info",
+    "message": "La constante 'maxUsuarios' debería escribirse en UPPER_SNAKE_CASE (p. ej. MAX_USUARIOS)",
+    "file": "ejemplos/entrada/GestorTotal.java",
+    "line": 8,
+    "column": 29,
+    "endLine": 8,
+    "length": 11
+  },
+  {
+    "rule": "NamingConvention",
+    "severity": "info",
+    "message": "El atributo 'Direccion' debería escribirse en camelCase",
+    "file": "ejemplos/entrada/GestorTotal.java",
+    "line": 12,
+    "column": 19,
+    "endLine": 12,
+    "length": 9
+  },
+  {
+    "rule": "NamingConvention",
+    "severity": "info",
+    "message": "El método 'Guardar' debería escribirse en camelCase",
+    "file": "ejemplos/entrada/GestorTotal.java",
+    "line": 26,
+    "column": 16,
+    "endLine": 26,
+    "length": 7
+  },
+  {
+    "rule": "NamingConvention",
+    "severity": "info",
+    "message": "El método 'calcular_saldo' debería escribirse en camelCase",
+    "file": "ejemplos/entrada/GestorTotal.java",
+    "line": 30,
+    "column": 18,
+    "endLine": 30,
+    "length": 14
+  },
+  {
+    "rule": "NamingConvention",
+    "severity": "info",
+    "message": "El parámetro 'Monto_Base' debería escribirse en camelCase",
+    "file": "ejemplos/entrada/GestorTotal.java",
+    "line": 30,
+    "column": 40,
+    "endLine": 30,
+    "length": 10
+  },
+  {
+    "rule": "NamingConvention",
+    "severity": "info",
+    "message": "La clase 'reporte_ventas' debería escribirse en PascalCase",
+    "file": "ejemplos/entrada/GestorTotal.java",
+    "line": 45,
+    "column": 6,
+    "endLine": 45,
+    "length": 14
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "name": "smelllens",
+  "displayName": "SmellLens",
+  "description": "Detecta code smells en Java (método largo, demasiados parámetros, catch vacío, números mágicos...) con un analizador basado en ANTLR v4.",
+  "version": "0.1.0",
+  "publisher": "smelllens-unal",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "java",
+    "code smells",
+    "antlr",
+    "linter"
+  ],
+  "activationEvents": [
+    "onLanguage:java"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "smelllens.analyzeWorkspace",
+        "title": "Analizar proyecto",
+        "category": "SmellLens"
+      },
+      {
+        "command": "smelllens.analyzeFile",
+        "title": "Analizar archivo actual",
+        "category": "SmellLens"
+      },
+      {
+        "command": "smelllens.clear",
+        "title": "Limpiar diagnósticos",
+        "category": "SmellLens"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "smelllens.analyzeFile",
+          "when": "editorLangId == java"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "title": "SmellLens · General",
+        "properties": {
+          "smelllens.javaPath": {
+            "type": "string",
+            "default": "java",
+            "order": 0,
+            "markdownDescription": "Ejecutable de Java (17 o superior) con el que se corre el analizador. Por defecto `java` del PATH; también puede ser una ruta completa, p. ej. `C:\\Program Files\\Java\\jdk-21\\bin\\java.exe`."
+          },
+          "smelllens.analyzerJar": {
+            "type": "string",
+            "default": "",
+            "order": 1,
+            "markdownDescription": "Ruta a `analyzer.jar`. Déjalo vacío para usar el que viene incluido en la extensión."
+          },
+          "smelllens.analyzeOnOpen": {
+            "type": "boolean",
+            "default": true,
+            "order": 2,
+            "description": "Analizar los archivos .java al abrirlos."
+          },
+          "smelllens.analyzeOnSave": {
+            "type": "boolean",
+            "default": true,
+            "order": 3,
+            "description": "Analizar los archivos .java al guardarlos."
+          }
+        }
+      },
+      {
+        "title": "SmellLens · Umbrales",
+        "properties": {
+          "smelllens.maxMethodLines": {
+            "type": "integer",
+            "default": 30,
+            "minimum": 1,
+            "order": 10,
+            "description": "R1 · Máximo de líneas por método."
+          },
+          "smelllens.maxParams": {
+            "type": "integer",
+            "default": 4,
+            "minimum": 0,
+            "order": 11,
+            "description": "R2 · Máximo de parámetros por método."
+          },
+          "smelllens.maxNesting": {
+            "type": "integer",
+            "default": 3,
+            "minimum": 1,
+            "order": 12,
+            "description": "R3 · Máximo de niveles de anidamiento (if, for, while, do, try, switch)."
+          },
+          "smelllens.maxComplexity": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 1,
+            "order": 13,
+            "description": "R4 · Máxima complejidad ciclomática por método."
+          },
+          "smelllens.maxMethods": {
+            "type": "integer",
+            "default": 20,
+            "minimum": 1,
+            "order": 14,
+            "description": "R7 · Máximo de métodos por clase."
+          },
+          "smelllens.maxFields": {
+            "type": "integer",
+            "default": 15,
+            "minimum": 1,
+            "order": 15,
+            "description": "R7 · Máximo de atributos por clase."
+          }
+        }
+      },
+      {
+        "title": "SmellLens · Reglas",
+        "properties": {
+          "smelllens.rules.LongMethod": {
+            "type": "boolean",
+            "default": true,
+            "order": 20,
+            "description": "R1 · Método largo."
+          },
+          "smelllens.rules.TooManyParameters": {
+            "type": "boolean",
+            "default": true,
+            "order": 21,
+            "description": "R2 · Demasiados parámetros."
+          },
+          "smelllens.rules.DeepNesting": {
+            "type": "boolean",
+            "default": true,
+            "order": 22,
+            "description": "R3 · Anidamiento profundo."
+          },
+          "smelllens.rules.CyclomaticComplexity": {
+            "type": "boolean",
+            "default": true,
+            "order": 23,
+            "description": "R4 · Complejidad ciclomática."
+          },
+          "smelllens.rules.EmptyCatch": {
+            "type": "boolean",
+            "default": true,
+            "order": 24,
+            "description": "R5 · catch vacío."
+          },
+          "smelllens.rules.MagicNumber": {
+            "type": "boolean",
+            "default": true,
+            "order": 25,
+            "description": "R6 · Números mágicos."
+          },
+          "smelllens.rules.GodClass": {
+            "type": "boolean",
+            "default": true,
+            "order": 26,
+            "description": "R7 · Clase dios."
+          },
+          "smelllens.rules.NamingConvention": {
+            "type": "boolean",
+            "default": true,
+            "order": 27,
+            "description": "R8 · Convenciones de nombres."
+          },
+          "smelllens.rules.DebugOutput": {
+            "type": "boolean",
+            "default": true,
+            "order": 28,
+            "description": "R9 · Salida de depuración (System.out, printStackTrace)."
+          },
+          "smelllens.rules.SwitchWithoutDefault": {
+            "type": "boolean",
+            "default": true,
+            "order": 29,
+            "description": "R10 · switch sin default."
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "rule": "TooManyParameters",
+    "severity": "warning",
+    "message": "El método 'crear' tiene 6 parámetros (máx. 4); agrúpalos en un objeto",
+    "file": "ejemplos/entrada/Pedido.java",
+    "line": 26,
+    "column": 25,
+    "endLine": 26,
+    "length": 5
+  },
+  {
+    "rule": "CyclomaticComplexity",
+    "severity": "warning",
+    "message": "El método 'procesar' tiene complejidad ciclomática 12 (máx. 10)",
+    "file": "ejemplos/entrada/Pedido.java",
+    "line": 32,
+    "column": 18,
+    "endLine": 72,
+    "length": 8
+  },
+  {
+    "rule": "LongMethod",
+    "severity": "warning",
+    "message": "El método 'procesar' tiene 41 líneas (máx. 30)",
+    "file": "ejemplos/entrada/Pedido.java",
+    "line": 32,
+    "column": 18,
+    "endLine": 72,
+    "length": 8
+  },
+  {
+    "rule": "DeepNesting",
+    "severity": "warning",
+    "message": "Anidamiento de 4 niveles (máx. 3); usa retornos tempranos o extrae un método",
+    "file": "ejemplos/entrada/Pedido.java",
+    "line": 79,
+    "column": 20,
+    "endLine": 81,
+    "length": 2
+  }
+]

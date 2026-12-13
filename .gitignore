@@ -1,0 +1,7 @@
+analyzer/target/
+extension/node_modules/
+extension/out/
+extension/server/
+*.vsix
+*.zip
+.vscode-test/

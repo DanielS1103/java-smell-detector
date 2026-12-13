@@ -1,0 +1,72 @@
+[
+  {
+    "rule": "EmptyCatch",
+    "severity": "warning",
+    "message": "Bloque catch vacío: la excepción IOException se ignora en silencio",
+    "file": "ejemplos/entrada/Inventario.java",
+    "line": 25,
+    "column": 10,
+    "endLine": 26,
+    "length": 21
+  },
+  {
+    "rule": "MagicNumber",
+    "severity": "info",
+    "message": "Número mágico 1.19: reemplázalo por una constante con nombre (static final)",
+    "file": "ejemplos/entrada/Inventario.java",
+    "line": 30,
+    "column": 23,
+    "endLine": 30,
+    "length": 4
+  },
+  {
+    "rule": "SwitchWithoutDefault",
+    "severity": "warning",
+    "message": "switch sin rama default: agrega un default que maneje los casos no previstos",
+    "file": "ejemplos/entrada/Inventario.java",
+    "line": 40,
+    "column": 8,
+    "endLine": 40,
+    "length": 15
+  },
+  {
+    "rule": "MagicNumber",
+    "severity": "info",
+    "message": "Número mágico 2: reemplázalo por una constante con nombre (static final)",
+    "file": "ejemplos/entrada/Inventario.java",
+    "line": 42,
+    "column": 23,
+    "endLine": 42,
+    "length": 1
+  },
+  {
+    "rule": "MagicNumber",
+    "severity": "info",
+    "message": "Número mágico 3: reemplázalo por una constante con nombre (static final)",
+    "file": "ejemplos/entrada/Inventario.java",
+    "line": 45,
+    "column": 23,
+    "endLine": 45,
+    "length": 1
+  },
+  {
+    "rule": "DebugOutput",
+    "severity": "info",
+    "message": "Salida de depuración con System.out.println: usa un logger o elimínala",
+    "file": "ejemplos/entrada/Inventario.java",
+    "line": 53,
+    "column": 12,
+    "endLine": 53,
+    "length": 64
+  },
+  {
+    "rule": "DebugOutput",
+    "severity": "info",
+    "message": "printStackTrace() imprime la traza en consola: registra la excepción con un logger",
+    "file": "ejemplos/entrada/Inventario.java",
+    "line": 62,
+    "column": 12,
+    "endLine": 62,
+    "length": 20
+  }
+]
