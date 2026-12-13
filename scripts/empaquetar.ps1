@@ -35,7 +35,7 @@ function Copy-Fuentes([string] $origen, [string] $destino) {
 }
 Copy-Fuentes (Join-Path $root 'analyzer') (Join-Path $staging 'analyzer')
 Copy-Fuentes (Join-Path $root 'extension') (Join-Path $staging 'extension')
-foreach ($dir in @('ejemplos', 'docs', 'presentacion', 'scripts')) {
+foreach ($dir in @('ejemplos', 'docs', 'scripts')) {
     Copy-Fuentes (Join-Path $root $dir) (Join-Path $staging $dir)
 }
 
