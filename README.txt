@@ -121,7 +121,11 @@ Paso a paso:
   Usar:
     - Abrir una carpeta con archivos .java. Cada .java se analiza al abrirlo y al guardarlo.
     - Los hallazgos se ven subrayados (amarillo = warning, azul = info, rojo = error) y en el
-      panel Problems (Ctrl+Shift+M). Al pasar el mouse se ve el mensaje y la regla.
+      panel Problems (Ctrl+Shift+M). Además, cada línea con un smell muestra el mensaje al
+      final de la línea, el fondo coloreado según la severidad, un ícono en el margen y una
+      marca en la barra de desplazamiento.
+    - Al pasar el mouse por la línea aparece un tooltip que explica la regla: por qué importa
+      y cómo corregirla, con un ejemplo.
     - Ctrl+Shift+P > "SmellLens: Analizar proyecto": analiza todo el workspace.
       También: "SmellLens: Analizar archivo actual" y "SmellLens: Limpiar diagnósticos".
     - La barra de estado muestra el total de hallazgos; con un clic se analiza el proyecto.
@@ -131,6 +135,10 @@ Paso a paso:
     smelllens.analyzerJar       ruta a otro analyzer.jar (vacío = el incluido)
     smelllens.analyzeOnOpen     analizar al abrir (true)
     smelllens.analyzeOnSave     analizar al guardar (true)
+    smelllens.inlineMessages    mensaje al final de la línea (true)
+    smelllens.highlightLines    fondo de la línea coloreado (true)
+    smelllens.gutterIcons       ícono en el margen izquierdo (true)
+    smelllens.explainOnHover    tooltip con la explicación de la regla (true)
     smelllens.maxMethodLines, maxParams, maxNesting, maxComplexity, maxMethods, maxFields
     smelllens.rules.<Regla>     activar o desactivar cada regla (true)
   Al cambiar cualquier ajuste se vuelve a analizar automáticamente.
@@ -177,6 +185,9 @@ Paso a paso:
     src/runner.ts                   ejecuta java -jar con child_process y parsea el JSON
     src/diagnostics.ts              JSON -> vscode.Diagnostic
     src/config.ts                   Settings -> argumentos del CLI
+    src/decorations.ts              mensajes en línea, color de línea, íconos y tooltip
+    src/rules.ts                    explicación de cada regla (por qué importa, cómo corregir)
+    media/                          íconos del margen (error, warning, info)
   ejemplos/                         entradas, salidas y resultados esperados
   docs/contrato-json.md             formato del JSON
   presentacion/                     diapositivas y guion de la demo

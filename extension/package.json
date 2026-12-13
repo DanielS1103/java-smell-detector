@@ -78,6 +78,35 @@
         }
       },
       {
+        "title": "SmellLens · Visualización",
+        "properties": {
+          "smelllens.inlineMessages": {
+            "type": "boolean",
+            "default": true,
+            "order": 5,
+            "description": "Mostrar el mensaje del smell al final de la línea de código."
+          },
+          "smelllens.highlightLines": {
+            "type": "boolean",
+            "default": true,
+            "order": 6,
+            "description": "Colorear el fondo de las líneas con smells según su severidad."
+          },
+          "smelllens.gutterIcons": {
+            "type": "boolean",
+            "default": true,
+            "order": 7,
+            "description": "Mostrar un ícono en el margen izquierdo junto a cada línea con smells."
+          },
+          "smelllens.explainOnHover": {
+            "type": "boolean",
+            "default": true,
+            "order": 8,
+            "description": "Al pasar el mouse por una línea con smells, explicar la regla: por qué importa y cómo corregirla."
+          }
+        }
+      },
+      {
         "title": "SmellLens · Umbrales",
         "properties": {
           "smelllens.maxMethodLines": {
@@ -187,6 +216,68 @@
             "order": 29,
             "description": "R10 · switch sin default."
           }
+        }
+      }
+    ],
+    "colors": [
+      {
+        "id": "smelllens.errorForeground",
+        "description": "Texto e indicadores de los hallazgos de severidad error.",
+        "defaults": {
+          "dark": "#F07178",
+          "light": "#C8453B",
+          "highContrast": "#FF8080",
+          "highContrastLight": "#B00020"
+        }
+      },
+      {
+        "id": "smelllens.warningForeground",
+        "description": "Texto e indicadores de los hallazgos de severidad warning.",
+        "defaults": {
+          "dark": "#E8A83E",
+          "light": "#A8650F",
+          "highContrast": "#FFC24D",
+          "highContrastLight": "#8A5200"
+        }
+      },
+      {
+        "id": "smelllens.infoForeground",
+        "description": "Texto e indicadores de los hallazgos de severidad info.",
+        "defaults": {
+          "dark": "#6CA8F0",
+          "light": "#2F64B0",
+          "highContrast": "#8EC3FF",
+          "highContrastLight": "#1F4E99"
+        }
+      },
+      {
+        "id": "smelllens.errorLineBackground",
+        "description": "Fondo de las líneas con hallazgos de severidad error.",
+        "defaults": {
+          "dark": "#F071781A",
+          "light": "#C8453B14",
+          "highContrast": "#00000000",
+          "highContrastLight": "#00000000"
+        }
+      },
+      {
+        "id": "smelllens.warningLineBackground",
+        "description": "Fondo de las líneas con hallazgos de severidad warning.",
+        "defaults": {
+          "dark": "#E8A83E1A",
+          "light": "#E39A2D1A",
+          "highContrast": "#00000000",
+          "highContrastLight": "#00000000"
+        }
+      },
+      {
+        "id": "smelllens.infoLineBackground",
+        "description": "Fondo de las líneas con hallazgos de severidad info.",
+        "defaults": {
+          "dark": "#6CA8F014",
+          "light": "#3A78C912",
+          "highContrast": "#00000000",
+          "highContrastLight": "#00000000"
         }
       }
     ]

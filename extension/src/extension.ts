@@ -1,6 +1,7 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { readSettings } from './config';
+import { readSettings, readVisualSettings, VISUAL_SETTINGS } from './config';
+import { SmellDecorator, SmellHoverProvider } from './decorations';
 import { groupByFile, toDiagnostic } from './diagnostics';
 import { AnalyzerError, runAnalyzer } from './runner';
 
@@ -8,6 +9,7 @@ let collection: vscode.DiagnosticCollection;
 let output: vscode.OutputChannel;
 let status: vscode.StatusBarItem;
 let extensionContext: vscode.ExtensionContext;
+let decorator: SmellDecorator;
 
 /** Número de ejecución más reciente por archivo: descarta resultados viejos si se guarda varias veces seguidas. */
 const latestRun = new Map<string, number>();
@@ -24,6 +26,18 @@ export function activate(context: vscode.ExtensionContext): void {
     status.command = 'smelllens.analyzeWorkspace';
     status.tooltip = 'SmellLens: clic para analizar todo el proyecto';
     context.subscriptions.push(collection, output, status);
+
+    // Visualización en el editor: mensaje al final de la línea, color de línea, ícono y tooltip.
+    decorator = new SmellDecorator(collection, context.extensionUri);
+    decorator.configure(readVisualSettings());
+    context.subscriptions.push(
+        decorator,
+        vscode.languages.registerHoverProvider(
+            { language: 'java', scheme: 'file' },
+            new SmellHoverProvider(collection, () => readVisualSettings().explainOnHover)),
+        vscode.window.onDidChangeVisibleTextEditors(() => decorator.refreshAll()),
+        vscode.languages.onDidChangeDiagnostics(() => decorator.refreshAll()),
+    );
 
     context.subscriptions.push(
         vscode.commands.registerCommand('smelllens.analyzeWorkspace', analyzeWorkspace),
@@ -52,7 +66,10 @@ export function activate(context: vscode.ExtensionContext): void {
             }
         }),
         vscode.workspace.onDidChangeConfiguration((e) => {
-            if (e.affectsConfiguration('smelllens')) {
+            const visualOnly = VISUAL_SETTINGS.some((k) => e.affectsConfiguration(`smelllens.${k}`));
+            if (visualOnly) {
+                decorator.configure(readVisualSettings());
+            } else if (e.affectsConfiguration('smelllens')) {
                 output.appendLine('Cambió la configuración: se vuelve a analizar.');
                 void reanalyzeAll();
             }

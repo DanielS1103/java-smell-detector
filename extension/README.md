@@ -19,6 +19,17 @@ y devuelve los hallazgos en JSON. Los hallazgos aparecen subrayados en el editor
 | R9 | Salida de depuración (`DebugOutput`) | — |
 | R10 | switch sin default (`SwitchWithoutDefault`) | — |
 
+## Cómo se ve
+
+Además del subrayado y del panel **Problems**, cada línea con un smell muestra:
+
+- **el mensaje al final de la línea**, en cursiva y del color de su severidad;
+- **el fondo de la línea coloreado** (amarillo = warning, azul = info, rojo = error);
+- **un ícono en el margen** izquierdo y una marca en la barra de desplazamiento;
+- **un tooltip** al pasar el mouse, que explica la regla: por qué importa y cómo corregirla, con un ejemplo.
+
+Cada una de estas ayudas se puede apagar en **Settings → SmellLens · Visualización**.
+
 ## Uso
 
 - Los archivos `.java` se analizan al **abrirlos** y al **guardarlos**.

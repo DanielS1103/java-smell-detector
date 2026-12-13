@@ -68,3 +68,21 @@ export function readSettings(context: vscode.ExtensionContext, scope?: vscode.Ur
         cliArgs,
     };
 }
+
+/** Ajustes de visualización: no requieren volver a analizar, solo redibujar. */
+export const VISUAL_SETTINGS = ['inlineMessages', 'highlightLines', 'gutterIcons', 'explainOnHover'] as const;
+
+export function readVisualSettings(): {
+    inlineMessages: boolean;
+    highlightLines: boolean;
+    gutterIcons: boolean;
+    explainOnHover: boolean;
+} {
+    const cfg = vscode.workspace.getConfiguration('smelllens');
+    return {
+        inlineMessages: cfg.get<boolean>('inlineMessages', true),
+        highlightLines: cfg.get<boolean>('highlightLines', true),
+        gutterIcons: cfg.get<boolean>('gutterIcons', true),
+        explainOnHover: cfg.get<boolean>('explainOnHover', true),
+    };
+}
